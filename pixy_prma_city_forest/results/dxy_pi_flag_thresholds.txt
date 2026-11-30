@@ -1,0 +1,11 @@
+background	fst_10kb_retained_annotated windows
+primary_elevated_dxy	>= genome-wide q95
+primary_reduced_pi	<= genome-wide q05
+sensitivity_elevated_dxy	>= genome-wide q90
+sensitivity_reduced_pi	<= genome-wide q10
+dxy_q95	0.0040737526504932295
+dxy_q90	0.0033274244233493307
+pi_city_q05	0.00057981749406526
+pi_city_q10	0.00072774932143616
+pi_forest_q05	0.000521889667639635
+pi_forest_q10	0.00066757123473541
