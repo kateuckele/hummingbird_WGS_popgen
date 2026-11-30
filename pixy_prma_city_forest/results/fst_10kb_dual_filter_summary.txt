@@ -1,0 +1,6 @@
+fst_min	0.2
+min_adjacent_windows	2
+n_windows_fst_ge_0.2	167
+n_windows_dual_filter	23
+n_clusters_dual_filter	11
+singleton_fst_ge_0.2_excluded	144
