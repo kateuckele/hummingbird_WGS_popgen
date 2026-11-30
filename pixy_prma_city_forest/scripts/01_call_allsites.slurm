@@ -1,8 +1,10 @@
 #!/bin/bash
 #SBATCH --partition=128x24
+#SBATCH --account=128x24
+#SBATCH --qos=normal
 #SBATCH --job-name=pixy_call
-#SBATCH --output=/hb/scratch/kuckele/hummingbird_WGS/pixy_prma_city_forest/logs/01_call_%A_%a.out
-#SBATCH --error=/hb/scratch/kuckele/hummingbird_WGS/pixy_prma_city_forest/logs/01_call_%A_%a.err
+#SBATCH --output=/mnt/beegfs/cluster/scratch/kuckele/hummingbird_WGS/pixy_prma_city_forest/logs/01_call_%A_%a.out
+#SBATCH --error=/mnt/beegfs/cluster/scratch/kuckele/hummingbird_WGS/pixy_prma_city_forest/logs/01_call_%A_%a.err
 #SBATCH --time=7-00:00:00
 #SBATCH --mail-type=FAIL
 #SBATCH --mail-user=kuckele@ucsc.edu
@@ -15,7 +17,7 @@ set -euo pipefail
 
 module load bcftools/1.21
 
-BASE=/hb/scratch/kuckele/hummingbird_WGS
+BASE=/mnt/beegfs/cluster/scratch/kuckele/hummingbird_WGS
 OUT=${BASE}/pixy_prma_city_forest
 REF=${BASE}/genome/GCF_003957555.1_bCalAnn1_v1.p_genomic.fna
 BAM_LIST=${OUT}/bam_lists/prma_city_forest.marked_bams.filelist

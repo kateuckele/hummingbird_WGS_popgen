@@ -13,5 +13,5 @@ Costus-style recipe: all-sites VCF → filter >80% missingness per habitat → P
 
 ## Submit
 ```bash
-bash /hb/scratch/kuckele/hummingbird_WGS/pixy_prma_city_forest/scripts/submit_pipeline.sh
+bash /mnt/beegfs/cluster/scratch/kuckele/hummingbird_WGS/pixy_prma_city_forest/scripts/submit_pipeline.sh
 ```

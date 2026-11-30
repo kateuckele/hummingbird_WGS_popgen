@@ -2,7 +2,7 @@
 # Submit Costus-style PIXY pipeline with dependencies.
 set -euo pipefail
 
-OUT=/hb/scratch/kuckele/hummingbird_WGS/pixy_prma_city_forest
+OUT=/mnt/beegfs/cluster/scratch/kuckele/hummingbird_WGS/pixy_prma_city_forest
 SCR=${OUT}/scripts
 cd "${SCR}"
 

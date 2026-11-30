@@ -1,8 +1,10 @@
 #!/bin/bash
 #SBATCH --partition=128x24
+#SBATCH --account=128x24
+#SBATCH --qos=normal
 #SBATCH --job-name=pixy_run
-#SBATCH --output=/hb/scratch/kuckele/hummingbird_WGS/pixy_prma_city_forest/logs/03_pixy_%A_%a.out
-#SBATCH --error=/hb/scratch/kuckele/hummingbird_WGS/pixy_prma_city_forest/logs/03_pixy_%A_%a.err
+#SBATCH --output=/mnt/beegfs/cluster/scratch/kuckele/hummingbird_WGS/pixy_prma_city_forest/logs/03_pixy_%A_%a.out
+#SBATCH --error=/mnt/beegfs/cluster/scratch/kuckele/hummingbird_WGS/pixy_prma_city_forest/logs/03_pixy_%A_%a.err
 #SBATCH --time=2-00:00:00
 #SBATCH --mail-type=FAIL
 #SBATCH --mail-user=kuckele@ucsc.edu
@@ -19,7 +21,7 @@ PIXY=/hb/home/kuckele/.conda/envs/pixy/bin/pixy
 # tabix/bgzip via bcftools module (htslib)
 module load bcftools/1.21
 
-BASE=/hb/scratch/kuckele/hummingbird_WGS
+BASE=/mnt/beegfs/cluster/scratch/kuckele/hummingbird_WGS
 OUT=${BASE}/pixy_prma_city_forest
 CHR_LIST=${OUT}/chroms/autosomes.txt
 POPS=${OUT}/pops/city_forest_pops.txt
