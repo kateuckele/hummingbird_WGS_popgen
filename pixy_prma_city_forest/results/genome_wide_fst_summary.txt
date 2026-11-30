@@ -1,0 +1,12 @@
+n_fst_windows_raw	94315
+n_fst_windows_ge_10_snps	94191
+sum_hudson_fst_num	-4958.862989314396
+sum_hudson_fst_den	1738862.3354398147
+genome_wide_hudson_fst	-0.0028517858419540376
+fst_column	avg_hudson_fst
+outlier_quantile	0.99
+outlier_threshold	0.12848825467664957
+n_outliers	942
+n_dxy_windows_raw	94971
+n_dxy_windows_retained	94239
+dxy_callable_col	no_sites
