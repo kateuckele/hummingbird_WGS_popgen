@@ -1,0 +1,16 @@
+PRMA_01	city
+PRMA_04	city
+PRMA_11	city
+PRMA_15	city
+PRMA_17	city
+PRMA_18	city
+PRMA_31	city
+PRMA_38	city
+PRMA_39	city
+PRMA_41	city
+PRMA_43	city
+PRMA_10	forest
+PRMA_21	forest
+PRMA_30	forest
+PRMA_37	forest
+PRMA_45	forest
