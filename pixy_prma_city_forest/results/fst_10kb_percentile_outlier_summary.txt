@@ -1,0 +1,9 @@
+filter	no multi-window / contiguous-size requirement
+n_fst_windows_retained	94191
+genome_wide_note	percentile thresholds on avg_hudson_fst among retained 10kb windows
+q99.5_threshold	0.1551329368120367
+q99.5_n_outliers	471
+q99.8_threshold	0.1943439730412085
+q99.8_n_outliers	189
+q99.9_threshold	0.2264332281673739
+q99.9_n_outliers	95
