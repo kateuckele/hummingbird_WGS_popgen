@@ -11,14 +11,24 @@ Plan: Project store `docs/prma-gwas-plan.md`.
 - `Tb_resid = lm(Tb_mean ~ mass + sex + year)` on sequenced-only (n≈8)
 - GEA: no covariates / no size residual
 - Candidate ranks: top 1% and 0.1%; intersect PIXY `fst_10kb_outliers_q99.bed`
+- Formal permutations (**1000** label shuffles, missingness-aware):
+  - **Layer A:** FST q99 ∩ association tops
+  - **Layer B:** GEA ∩ GWAS tops (`PC1`/`type2` × `tail_resid`/`Tb_resid`/`MR_masscorr`); also `PC1` ∩ `type2`
+  - Engine: `03_dump_dosages.slurm` (correct 16-BAM Beagle GPs) → `04_permute_enrichment.py` (dosage `|r|`)
+  - `Tb_flex` deferred
 
-**Note:** Existing `angsd_prma` Beagle GLs used a BAM list with GTCA_47 instead of PRMA_10 — do **not** reuse for this panel; association is re-run from the correct BAM list.
+**Note:** Existing `angsd_prma` Beagle GLs used a BAM list with GTCA_47 instead of PRMA_10 — do **not** reuse for this panel; association and dosage dumps use the correct BAM list.
 
 ## HPC
 
 ```bash
 # from repo copy on scratch after rsync/scp
 bash /mnt/beegfs/cluster/scratch/kuckele/hummingbird_WGS/gwas_prma_city_forest/scripts/submit_pipeline.sh
+
+# or permutations only (after association already done):
+J4=$(sbatch --parsable scripts/03_dump_dosages.slurm)
+sbatch --dependency=afterok:${J4} scripts/04_permute_enrichment.slurm
 ```
 
 Paths must use `/mnt/beegfs/cluster/scratch/...` in Slurm (not `/hb/scratch`).
+Outputs: `results/overlap_summary.tsv`; `results/permutations/layerA_fst_overlap_perms.tsv`, `layerB_gea_gwas_overlap_perms.tsv`.
