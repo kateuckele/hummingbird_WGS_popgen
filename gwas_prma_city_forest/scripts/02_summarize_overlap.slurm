@@ -4,8 +4,8 @@
 #SBATCH --qos=normal
 #SBATCH --partition=128x24
 #SBATCH --cpus-per-task=2
-#SBATCH --mem=8G
-#SBATCH --time=02:00:00
+#SBATCH --mem=64G
+#SBATCH --time=04:00:00
 #SBATCH --output=/mnt/beegfs/cluster/scratch/kuckele/hummingbird_WGS/gwas_prma_city_forest/logs/02_sum_%j.out
 #SBATCH --error=/mnt/beegfs/cluster/scratch/kuckele/hummingbird_WGS/gwas_prma_city_forest/logs/02_sum_%j.err
 
