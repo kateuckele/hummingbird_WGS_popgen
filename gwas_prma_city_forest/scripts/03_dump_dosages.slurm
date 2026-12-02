@@ -34,6 +34,9 @@ fi
 rm -f "${OUT}.beagle.gz" "${OUT}.mafs.gz" "${OUT}.arg"
 
 echo "DUMP dosages/GPs ${CHROM} $(date -Is)"
+# Note: -minCount/-minHigh are registered only with -doAsso; without it angsd
+# exits as "unknown" and leaves empty .beagle.gz stubs. Match GWAS SNP discovery
+# with -SNP_pval/-minMaf; softcall filters applied at association time separately.
 angsd -b "${BAMLIST}" \
   -ref "${REF}" \
   -r "${CHROM}:" \
@@ -43,11 +46,8 @@ angsd -b "${BAMLIST}" \
   -doMaf 1 \
   -doPost 1 \
   -doGlf 2 \
-  -doCounts 1 \
   -SNP_pval 1e-6 \
   -minMaf 0.05 \
-  -minCount 3 \
-  -minHigh 3 \
   -out "${OUT}"
 
 # angsd can exit 0 after writing empty stubs on bad args — fail loudly
