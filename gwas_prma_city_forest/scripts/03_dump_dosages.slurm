@@ -26,10 +26,12 @@ mkdir -p "${OUTDIR}"
 module load angsd/0.940
 
 OUT=${OUTDIR}/${CHROM}
+# Require non-empty beagle (prior run left 0-byte stubs when -minCount lacked -doCounts)
 if [[ -s "${OUT}.beagle.gz" ]]; then
   echo "SKIP existing ${OUT}.beagle.gz"
   exit 0
 fi
+rm -f "${OUT}.beagle.gz" "${OUT}.mafs.gz" "${OUT}.arg"
 
 echo "DUMP dosages/GPs ${CHROM} $(date -Is)"
 angsd -b "${BAMLIST}" \
@@ -41,10 +43,17 @@ angsd -b "${BAMLIST}" \
   -doMaf 1 \
   -doPost 1 \
   -doGlf 2 \
+  -doCounts 1 \
   -SNP_pval 1e-6 \
   -minMaf 0.05 \
   -minCount 3 \
   -minHigh 3 \
   -out "${OUT}"
 
-echo "DONE ${CHROM} $(date -Is)"
+# angsd can exit 0 after writing empty stubs on bad args — fail loudly
+if [[ ! -s "${OUT}.beagle.gz" ]]; then
+  echo "ERROR: empty ${OUT}.beagle.gz" >&2
+  exit 1
+fi
+
+echo "DONE ${CHROM} $(date -Is) size=$(stat -c%s ${OUT}.beagle.gz)"

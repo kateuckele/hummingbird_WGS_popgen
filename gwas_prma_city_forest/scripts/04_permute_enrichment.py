@@ -129,8 +129,8 @@ def load_all_dosages(dose_dir: Path, chrom_list: Path, n_ind: int):
     t0 = time.time()
     for chrom in chroms:
         fp = dose_dir / f"{chrom}.beagle.gz"
-        if not fp.exists():
-            raise SystemExit(f"missing dosage beagle: {fp}")
+        if not fp.exists() or fp.stat().st_size == 0:
+            raise SystemExit(f"missing/empty dosage beagle: {fp}")
         gs = []
         chrs = []
         poss = []
