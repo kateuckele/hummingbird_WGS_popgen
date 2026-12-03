@@ -340,6 +340,7 @@ def main():
                 f"PC1\ttype2\t{frac}\tgea_in_gea\t{obs:.6f}\t{args.n_perm}\t{n_ge}\t{p:.6f}\t"
                 f"{null.mean():.6f}\t{np.quantile(null, 0.95):.6f}\n"
             )
+            f.flush()
             np.save(out_dir / f"layerB_null_PC1_type2_f{frac}.npy", null)
             print(
                 f"LayerB PC1∩type2 frac={frac} obs={obs:.4f} p={p:.4f} "
