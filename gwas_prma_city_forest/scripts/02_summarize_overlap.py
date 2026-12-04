@@ -107,7 +107,7 @@ def main():
     ap.add_argument(
         "--traits",
         nargs="+",
-        default=["PC1", "type2", "tail_resid", "MR_masscorr", "Tb_resid"],
+        default=["PC1", "type2", "tail_resid", "MR_masscorr", "Tb_resid", "Tb_flex"],
     )
     ap.add_argument("--panels", nargs="+", default=["", "_noPRMA10"])
     args = ap.parse_args()

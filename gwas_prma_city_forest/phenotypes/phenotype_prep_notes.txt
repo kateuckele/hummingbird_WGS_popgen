@@ -4,3 +4,4 @@ Tb_resid n_complete=8 beta=[ 1.26395814e-05 -1.63747431e+00  2.76771809e-01  2.5
 type2_bin: 1=city, 0=forest
 MR_masscorr as-is; NA allowed in yQuant
 N MR_masscorr=14; N Tb_resid=8
+Tb_flex: OLS Tb~trial_temp (≥2 trials; temp fallback); resid lm(slope~mass+sex+year) sequenced-only n=8

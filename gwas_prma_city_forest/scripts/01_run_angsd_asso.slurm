@@ -76,11 +76,13 @@ case "${TRAIT_SPEC}" in
     run_one tail_resid -yQuant ${P}/yQuant_tail_resid${SUFFIX}.txt
     run_one MR_masscorr -yQuant ${P}/yQuant_MR_masscorr${SUFFIX}.txt
     run_one Tb_resid -yQuant ${P}/yQuant_Tb_resid${SUFFIX}.txt
+    run_one Tb_flex -yQuant ${P}/yQuant_Tb_flex${SUFFIX}.txt
     ;;
   PC1) run_one PC1 -yQuant ${P}/yQuant_PC1${SUFFIX}.txt ;;
   type2) run_one type2 -yBin ${P}/yBin_type2${SUFFIX}.txt ;;
   tail_resid) run_one tail_resid -yQuant ${P}/yQuant_tail_resid${SUFFIX}.txt ;;
   MR_masscorr) run_one MR_masscorr -yQuant ${P}/yQuant_MR_masscorr${SUFFIX}.txt ;;
   Tb_resid) run_one Tb_resid -yQuant ${P}/yQuant_Tb_resid${SUFFIX}.txt ;;
+  Tb_flex) run_one Tb_flex -yQuant ${P}/yQuant_Tb_flex${SUFFIX}.txt ;;
   *) echo "Unknown TRAIT_SPEC=${TRAIT_SPEC}"; exit 1 ;;
 esac
